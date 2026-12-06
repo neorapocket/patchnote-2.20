@@ -1,1 +1,2697 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07192d">
+  <meta name="description" content="Découvrez toutes les nouveautés de Noël sur Neora Pocket : Frosty Magic, Sucres d’orge, coffrets, cadeaux, histoire, défis et notifications.">
 
+  <title>Frosty Magic — Le patch note de Noël | Neora Pocket</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #07192d;
+      --panel: #102d45;
+      --line: #365167;
+      --ink: #f4f6fb;
+      --muted: #bad0df;
+      --ice: #9ceeff;
+      --gold: #ffdaa0;
+      --pink: #f5accb;
+      --mint: #a6e3c9;
+      --body: "Open Sans", sans-serif;
+      --title: "Bangers", Impact, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 110px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 92% 3%, #37527345, transparent 30%),
+        radial-gradient(ellipse at 0 15%, #23746a26, transparent 35%),
+        var(--night);
+      font: 17px/1.8 var(--body);
+      overflow-wrap: break-word;
+    }
+
+    a {
+      color: inherit;
+      text-decoration-color: var(--ice);
+      text-underline-offset: 4px;
+    }
+
+    a:hover {
+      color: var(--gold);
+    }
+
+    button, a, summary {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    button, summary {
+      cursor: pointer;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 5px;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    figure {
+      margin: 0;
+    }
+
+    p {
+      margin: 0 0 20px;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+    }
+
+    h1, h2 {
+      font-family: var(--title);
+      font-weight: 400;
+      line-height: 1.04;
+      letter-spacing: .015em;
+    }
+
+    h1 {
+      font-size: clamp(66px, 6.6vw, 102px);
+    }
+
+    h2 {
+      font-size: clamp(43px, 4.6vw, 68px);
+    }
+
+    h3 {
+      font-size: 21px;
+      line-height: 1.4;
+    }
+
+    strong {
+      color: #fff;
+    }
+
+    em {
+      color: var(--ice);
+      font-style: normal;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 64px));
+      margin-inline: auto;
+    }
+
+    .reading-progress {
+      position: fixed;
+      inset: 0 auto auto 0;
+      z-index: 100;
+      width: 0;
+      height: 3px;
+      background: var(--ice);
+      pointer-events: none;
+    }
+
+    .skip {
+      position: fixed;
+      top: -100px;
+      left: 20px;
+      z-index: 101;
+      padding: 10px 16px;
+      color: var(--night);
+      background: var(--gold);
+    }
+
+    .skip:focus {
+      top: 12px;
+    }
+
+    .icon {
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    .masthead {
+      border-bottom: 1px solid #d5ecff20;
+    }
+
+    .masthead-inner {
+      min-height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .wordmark {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font: 31px/.9 var(--title);
+      letter-spacing: .03em;
+      text-decoration: none;
+    }
+
+    .wordmark small {
+      max-width: 110px;
+      padding-left: 15px;
+      border-left: 1px solid var(--line);
+      color: var(--muted);
+      font: 12px/1.3 var(--body);
+      letter-spacing: .1em;
+    }
+
+    .release {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .release b {
+      padding: 6px 12px;
+      color: var(--gold);
+      background: #ffe5a511;
+      border: 1px solid #dec18d70;
+      border-radius: 99px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: .9fr 1.25fr;
+      align-items: center;
+      gap: 38px;
+      padding-block: 70px 48px;
+    }
+
+    .hero-copy > p:not(.eyebrow) {
+      max-width: 460px;
+      margin: 27px 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .hero-visual {
+      overflow: hidden;
+      transform: rotate(1.3deg);
+      border: 1px solid #bedaea70;
+      border-radius: 22px;
+      box-shadow: 0 22px 65px #00000066;
+    }
+
+    .hero-visual figcaption {
+      padding: 10px 15px;
+      background: #102a40;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .07em;
+      line-height: 1.5;
+    }
+
+    .eyebrow .icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 12px 19px;
+      background: var(--ice);
+      color: #082239;
+      border: 1px solid #d7f9ff;
+      border-radius: 8px;
+      box-shadow: 0 4px 0 #205d72;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .hero-cta:hover {
+      color: #082239;
+      background: #d6faff;
+    }
+
+    .quickfacts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+
+    .quickfact {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 18px 24px;
+      background: #102b40b0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .quickfact b {
+      color: var(--ice);
+      font: 43px/1 var(--title);
+      white-space: nowrap;
+    }
+
+    .quickfact span {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .index {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #07192df5;
+      border-block: 1px solid #4d7186;
+      backdrop-filter: blur(16px);
+    }
+
+    .index-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+    }
+
+    .index-label {
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: .1em;
+    }
+
+    .index-links {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .index-links a {
+      padding: 11px 12px;
+      color: var(--muted);
+      border-radius: 6px;
+      font-size: 14px;
+      line-height: 1.4;
+      text-decoration: none;
+    }
+
+    .index-links a:hover {
+      color: var(--ink);
+      background: #173449;
+    }
+
+    .index-links a[aria-current="location"] {
+      background: #244759;
+      color: var(--ice);
+    }
+
+    .mobile-index {
+      display: none;
+    }
+
+    .section {
+      padding-top: 96px;
+      scroll-margin-top: 25px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 35px;
+      margin-bottom: 34px;
+    }
+
+    .section-heading > p {
+      max-width: 400px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .section-intro {
+      max-width: 850px;
+      margin: 25px 0 35px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .artwork {
+      overflow: hidden;
+      background: #0c243b;
+      border: 1px solid #82a2b65e;
+      border-radius: 18px;
+      box-shadow: 0 18px 50px #00000025;
+    }
+
+    .artwork figcaption {
+      padding: 10px 18px;
+      color: var(--muted);
+      border-top: 1px solid #45647b50;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card {
+      min-width: 0;
+      padding: 28px;
+      background: linear-gradient(145deg, #173b5045, #102a42);
+      border: 1px solid #48657b99;
+      border-radius: 14px;
+    }
+
+    .card p {
+      margin: 15px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .card-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 45px;
+      height: 45px;
+      margin-bottom: 22px;
+      color: var(--ice);
+      background: #173a4d;
+      border: 1px solid #52758b;
+      border-radius: 11px;
+    }
+
+    .rarities {
+      margin-top: 24px;
+    }
+
+    .rarity {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 25px 26px;
+      background: #0e2b40;
+      border: 1px solid #3d5a70;
+      border-radius: 12px;
+    }
+
+    .rarity b {
+      color: var(--accent);
+      font: 50px/1 var(--title);
+    }
+
+    .rarity h3 {
+      color: var(--accent);
+      font-size: 20px;
+    }
+
+    .rarity p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .subsection {
+      margin-top: 42px;
+    }
+
+    .subheading {
+      margin-bottom: 20px;
+      font: 35px/1.1 var(--title);
+      letter-spacing: .02em;
+    }
+
+    .detail-note {
+      margin-top: 25px;
+      padding: 24px 28px;
+      background: #0b2238;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .detail-note summary {
+      color: var(--ice);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .detail-note p {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .rate-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .rate-list span {
+      padding: 8px 12px;
+      background: #17394b;
+      border: 1px solid #4d6c80;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 34px;
+    }
+
+    .split h2 {
+      font-size: clamp(43px, 4vw, 60px);
+    }
+
+    .split-copy > p:not(.eyebrow) {
+      margin: 25px 0;
+      color: var(--muted);
+    }
+
+    .money-numbers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 28px;
+    }
+
+    .money-numbers > div {
+      padding: 20px;
+      background: #102e43;
+      border: 1px solid #537086;
+      border-radius: 10px;
+    }
+
+    .money-numbers b {
+      display: block;
+      color: var(--gold);
+      font: 39px/1 var(--title);
+    }
+
+    .money-numbers span {
+      display: block;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .reward {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 22px;
+      color: var(--gold);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .micro-note {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .shop-names {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .shop-names article {
+      padding: 24px;
+      background: #102d43;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .shop-names h3 {
+      color: var(--ice);
+      font: 32px/1 var(--title);
+    }
+
+    .shop-names p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .callout {
+      display: flex;
+      align-items: start;
+      gap: 15px;
+      margin-top: 28px;
+      padding: 23px 26px;
+      color: #e4e6d9;
+      background: #ffdea00b;
+      border: 1px solid #8e9b716b;
+      border-left: 3px solid var(--gold);
+      border-radius: 0 10px 10px 0;
+      font-size: 16px;
+    }
+
+    .callout p {
+      margin: 0;
+    }
+
+    .callout .icon {
+      margin-top: 3px;
+      color: var(--gold);
+    }
+
+    .village-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 28px 0;
+    }
+
+    .village-links a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      color: var(--ice);
+      background: #163749;
+      border: 1px solid #547485;
+      border-radius: 99px;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .village-links .icon {
+      width: 17px;
+      height: 17px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 28px;
+      border: 1px solid #537086;
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    caption {
+      padding: 20px 24px;
+      background: #173b4c;
+      color: var(--ice);
+      font-weight: 700;
+      text-align: left;
+    }
+
+    td, th {
+      padding: 17px 24px;
+      border-bottom: 1px solid #304f64;
+    }
+
+    th {
+      background: #143247;
+      color: #9eb8cb;
+      font-size: 13px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    td {
+      color: #e1eaf2;
+      font-size: 16px;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #112e44;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tbody td:first-child {
+      width: 30%;
+      color: var(--gold);
+      font: 30px/1 var(--title);
+    }
+
+    .gift-limits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 25px 0;
+    }
+
+    .gift-limits span {
+      padding: 8px 13px;
+      color: var(--gold);
+      background: #dec0850d;
+      border: 1px solid #d8c69466;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .steps article {
+      padding: 22px 0;
+      border-top: 1px solid #5b7788;
+    }
+
+    .steps h3 {
+      font-size: 18px;
+    }
+
+    .steps p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .extra-banner {
+      margin-top: 100px;
+      padding: 40px 42px;
+      background:
+        radial-gradient(ellipse at 90% 50%, #46776940, transparent 60%),
+        #123346;
+      border: 1px solid #71919e;
+      border-radius: 18px;
+    }
+
+    .extra-banner h2 {
+      font-size: clamp(42px, 4vw, 62px);
+    }
+
+    .extra-banner > p:last-child {
+      max-width: 850px;
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .hunt-facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin: 30px 0;
+    }
+
+    .hunt-facts article {
+      padding: 26px;
+      background: #102f45;
+      border: 1px solid #51768b;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .hunt-facts .icon {
+      width: 32px;
+      height: 32px;
+      margin-bottom: 10px;
+      color: var(--ice);
+    }
+
+    .hunt-facts strong {
+      display: block;
+      color: var(--ice);
+      font: 45px/1 var(--title);
+    }
+
+    .hunt-facts span {
+      display: block;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .story {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .chapter {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 24px 20px;
+      background: #112c43;
+      border: 1px solid #4a6579;
+      border-radius: 12px;
+    }
+
+    .character {
+      margin-bottom: 16px;
+      color: var(--ice);
+      font: 27px/1.2 var(--title);
+    }
+
+    .chapter h3 {
+      min-height: 48px;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .chapter p {
+      flex: 1;
+      margin: 15px 0 24px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .chapter-reward {
+      padding-top: 17px;
+      color: var(--gold);
+      border-top: 1px solid #4b6579;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .promo {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-top: 26px;
+      padding: 30px 34px;
+      background:
+        radial-gradient(ellipse at 90% 30%, #91725b30, transparent 60%),
+        #173343;
+      border: 1px solid #c8b7837a;
+      border-radius: 14px;
+    }
+
+    .promo > .icon {
+      width: 52px;
+      height: 52px;
+      color: var(--gold);
+    }
+
+    .promo h3 {
+      color: var(--gold);
+      font: 40px/1 var(--title);
+    }
+
+    .promo p {
+      margin: 14px 0 0;
+      color: #dfdfd8;
+      font-size: 16px;
+    }
+
+    .threshold {
+      display: block;
+      margin-bottom: 23px;
+      color: var(--gold);
+      font: 48px/1 var(--title);
+    }
+
+    .permanent {
+      margin-top: 18px;
+      color: var(--mint);
+      font-size: 14px;
+    }
+
+    .notification-panel {
+      display: grid;
+      grid-template-columns: .75fr 1.25fr;
+      gap: 35px;
+      padding: 36px;
+      background: #102c42;
+      border: 1px solid #688297;
+      border-radius: 16px;
+    }
+
+    .notification-icon {
+      display: grid;
+      place-items: center;
+      width: 76px;
+      height: 76px;
+      margin-bottom: 25px;
+      color: var(--ice);
+      background: #284b5b;
+      border: 1px solid #6f98a9;
+      border-radius: 20px;
+    }
+
+    .notification-icon .icon {
+      width: 36px;
+      height: 36px;
+    }
+
+    .notification-panel p {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 18px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .feature-list li {
+      position: relative;
+      padding-left: 22px;
+      color: #d4e2eb;
+      font-size: 16px;
+    }
+
+    .feature-list li::before {
+      content: "";
+      position: absolute;
+      top: .7em;
+      left: 0;
+      width: 6px;
+      height: 6px;
+      background: var(--ice);
+      border-radius: 50%;
+    }
+
+    .feature-list strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .release-end {
+      margin-top: 90px;
+      padding: 48px;
+      background: radial-gradient(ellipse at 50% 50%, #38716c30, transparent 70%);
+      border-block: 1px solid #d6dab96b;
+      text-align: center;
+    }
+
+    .release-end h2 {
+      color: var(--gold);
+      font-size: clamp(54px, 6vw, 82px);
+    }
+
+    .release-end p {
+      max-width: 650px;
+      margin: 22px auto 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding-block: 40px 50px;
+      color: #91acbf;
+      font-size: 13px;
+    }
+
+    .footer button {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 16px;
+      background: #102c42;
+      color: var(--muted);
+      border: 1px solid #557185;
+      border-radius: 7px;
+      font-size: 14px;
+    }
+
+    .footer button:hover {
+      color: #fff;
+      border-color: var(--ice);
+    }
+
+    .footer .icon {
+      width: 18px;
+      height: 18px;
+    }
+
+    @media (max-width: 1050px) {
+      .hero {
+        grid-template-columns: 1fr 1.2fr;
+        gap: 24px;
+      }
+
+      .hero h1 {
+        font-size: 70px;
+      }
+
+      .index-label {
+        display: none;
+      }
+
+      .index-inner {
+        justify-content: center;
+      }
+
+      .story {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .quickfact {
+        padding: 18px;
+        gap: 13px;
+      }
+
+      .quickfact b {
+        font-size: 37px;
+      }
+
+      .chapter h3 {
+        min-height: 0;
+      }
+    }
+
+    @media (max-width: 760px) {
+      html {
+        scroll-padding-top: 80px;
+      }
+
+      body {
+        font-size: 16px;
+      }
+
+      .container {
+        width: calc(100% - 36px);
+      }
+
+      .masthead-inner {
+        min-height: 80px;
+        gap: 15px;
+      }
+
+      .wordmark {
+        font-size: 28px;
+      }
+
+      .wordmark small {
+        display: none;
+      }
+
+      .release {
+        flex-direction: column;
+        align-items: end;
+        gap: 8px;
+        font-size: 12px;
+        line-height: 1.4;
+      }
+
+      .release b {
+        padding: 4px 9px;
+        font-size: 12px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding-block: 44px 30px;
+      }
+
+      .hero h1 {
+        font-size: clamp(62px, 13vw, 88px);
+      }
+
+      .hero-copy > p:not(.eyebrow) {
+        max-width: none;
+        font-size: 17px;
+        line-height: 1.75;
+      }
+
+      .hero-visual {
+        transform: none;
+        border-radius: 14px;
+      }
+
+      .eyebrow {
+        margin-bottom: 18px;
+        font-size: 13px;
+        letter-spacing: .035em;
+      }
+
+      .hero-visual figcaption {
+        font-size: 12px;
+      }
+
+      .quickfacts {
+        gap: 8px;
+        margin-bottom: 30px;
+      }
+
+      .quickfact {
+        display: block;
+        padding: 17px 10px;
+        text-align: center;
+      }
+
+      .quickfact b {
+        font-size: 36px;
+      }
+
+      .quickfact span {
+        display: block;
+        margin-top: 7px;
+        font-size: 13px;
+      }
+
+      .desktop-index {
+        display: none;
+      }
+
+      .mobile-index {
+        display: block;
+      }
+
+      .index {
+        backdrop-filter: none;
+      }
+
+      .mobile-index summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 0;
+        color: var(--ice);
+        font-size: 14px;
+        font-weight: 700;
+        list-style: none;
+      }
+
+      .mobile-index summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .mobile-index summary::after {
+        content: "+";
+        font-size: 22px;
+        line-height: 1;
+      }
+
+      .mobile-index[open] summary::after {
+        content: "−";
+      }
+
+      .mobile-index .index-links {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        padding-bottom: 14px;
+      }
+
+      .mobile-index .index-links a {
+        background: #16384a;
+      }
+
+      .section {
+        padding-top: 65px;
+      }
+
+      .section-heading {
+        display: block;
+        margin-bottom: 25px;
+      }
+
+      .section-heading > p {
+        max-width: none;
+        margin-top: 22px;
+        font-size: 16px;
+      }
+
+      .section-intro {
+        margin: 23px 0 28px;
+        font-size: 17px;
+      }
+
+      .three, .two, .split {
+        grid-template-columns: 1fr;
+      }
+
+      .split {
+        gap: 29px;
+      }
+
+      .split-copy {
+        grid-row: 1;
+      }
+
+      .section h2,
+      .split h2 {
+        font-size: clamp(43px, 10.5vw, 58px);
+      }
+
+      .artwork {
+        border-radius: 12px;
+      }
+
+      .artwork figcaption {
+        padding: 9px 12px;
+        font-size: 12px;
+      }
+
+      .card {
+        padding: 25px;
+      }
+
+      .rarity {
+        gap: 22px;
+        padding: 21px;
+      }
+
+      .rarity h3 {
+        font-size: 19px;
+      }
+
+      .rarity b {
+        font-size: 47px;
+      }
+
+      .money-numbers {
+        gap: 11px;
+      }
+
+      .money-numbers > div {
+        padding: 19px 15px;
+      }
+
+      .money-numbers b {
+        font-size: 35px;
+      }
+
+      .subsection {
+        margin-top: 32px;
+      }
+
+      .subheading {
+        font-size: 32px;
+      }
+
+      .shop-names {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .shop-names article {
+        padding: 23px;
+      }
+
+      .shop-names h3 {
+        font-size: 30px;
+      }
+
+      .callout {
+        padding: 20px 18px;
+        font-size: 15px;
+      }
+
+      caption {
+        padding: 17px 16px;
+        font-size: 16px;
+      }
+
+      td, th {
+        padding: 15px 16px;
+      }
+
+      td {
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      th {
+        font-size: 12px;
+      }
+
+      tbody td:first-child {
+        width: 25%;
+        font-size: 28px;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .steps article {
+        padding: 23px 0;
+      }
+
+      .steps p {
+        font-size: 16px;
+      }
+
+      .extra-banner {
+        margin-top: 64px;
+        padding: 30px 25px;
+      }
+
+      .extra-banner h2 {
+        font-size: 43px;
+      }
+
+      .extra-banner > p:last-child {
+        font-size: 17px;
+      }
+
+      .hunt-facts {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .hunt-facts article {
+        display: grid;
+        grid-template-columns: 42px 1fr;
+        align-items: center;
+        gap: 6px 15px;
+        padding: 23px;
+        text-align: left;
+      }
+
+      .hunt-facts .icon {
+        grid-row: span 2;
+        margin: 0;
+      }
+
+      .hunt-facts strong {
+        font-size: 38px;
+      }
+
+      .hunt-facts span {
+        margin: 0;
+      }
+
+      .story {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .chapter {
+        padding: 26px;
+      }
+
+      .character {
+        margin-bottom: 13px;
+        font-size: 31px;
+      }
+
+      .chapter h3 {
+        font-size: 18px;
+      }
+
+      .chapter p {
+        margin: 15px 0 22px;
+        font-size: 16px;
+      }
+
+      .chapter-reward {
+        font-size: 15px;
+      }
+
+      .promo {
+        align-items: start;
+        gap: 17px;
+        padding: 27px 23px;
+      }
+
+      .promo > .icon {
+        width: 32px;
+        height: 32px;
+      }
+
+      .promo h3 {
+        font-size: 35px;
+      }
+
+      .notification-panel {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 27px;
+      }
+
+      .notification-icon {
+        width: 61px;
+        height: 61px;
+        margin-bottom: 22px;
+      }
+
+      .notification-icon .icon {
+        width: 28px;
+        height: 28px;
+      }
+
+      .release-end {
+        margin-top: 64px;
+        padding: 38px 5px;
+      }
+
+      .release-end h2 {
+        font-size: 64px;
+      }
+
+      .release-end p {
+        font-size: 17px;
+      }
+
+      .footer {
+        flex-direction: column;
+        align-items: start;
+        gap: 19px;
+        padding-block: 30px 40px;
+      }
+
+      .detail-note {
+        padding: 20px;
+      }
+
+      .detail-note summary {
+        line-height: 1.6;
+      }
+
+      .detail-note p {
+        font-size: 15px;
+      }
+
+      .rate-list {
+        gap: 9px;
+      }
+
+      .rate-list span {
+        font-size: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    @media print {
+      body {
+        color: #172e42;
+        background: #fff;
+        font-size: 11pt;
+      }
+
+      .reading-progress,
+      .index,
+      .skip,
+      .hero-cta,
+      .footer button {
+        display: none !important;
+      }
+
+      .container {
+        width: 100%;
+      }
+
+      .hero {
+        padding: 25px 0;
+      }
+
+      .hero-visual {
+        transform: none;
+        box-shadow: none;
+      }
+
+      .section {
+        padding-top: 35px;
+      }
+
+      .section h2,
+      .split h2 {
+        font-size: 33pt;
+      }
+
+      strong {
+        color: #132f43;
+      }
+
+      em, .eyebrow, .card-icon, .character {
+        color: #20566c;
+      }
+
+      .section-intro,
+      .section-heading > p,
+      .hero-copy > p:not(.eyebrow),
+      .split-copy > p:not(.eyebrow),
+      .card p,
+      .chapter p,
+      .micro-note,
+      .feature-list li,
+      .notification-panel p,
+      .promo p {
+        color: #355266;
+      }
+
+      .card,
+      .chapter,
+      .rarity,
+      .quickfact,
+      .notification-panel,
+      .money-numbers > div,
+      .shop-names article,
+      .hunt-facts article,
+      .promo,
+      .detail-note,
+      .extra-banner,
+      .callout {
+        background: #f2f7fa;
+        border-color: #9eb7c6;
+        box-shadow: none;
+      }
+
+      .quickfact b,
+      .rarity b,
+      .rarity h3,
+      .money-numbers b,
+      .shop-names h3,
+      .hunt-facts strong,
+      .threshold,
+      .release-end h2 {
+        color: #20566c;
+      }
+
+      .quickfact span,
+      .rarity p,
+      .money-numbers span,
+      .shop-names p,
+      .hunt-facts span,
+      .extra-banner > p:last-child,
+      .detail-note p {
+        color: #355266;
+      }
+
+      .card, .chapter, .artwork, .table-wrap {
+        break-inside: avoid;
+      }
+
+      .story {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .artwork {
+        box-shadow: none;
+      }
+
+      .artwork figcaption,
+      .hero-visual figcaption {
+        background: #edf5fa;
+        color: #355266;
+      }
+
+      caption, th {
+        background: #dcecf4;
+        color: #244a61;
+      }
+
+      td {
+        color: #23465c;
+      }
+
+      tbody tr:nth-child(even) {
+        background: #eef6fa;
+      }
+
+      tbody td:first-child {
+        color: #20566c;
+      }
+
+      .gift-limits span,
+      .chapter-reward,
+      .reward {
+        color: #5d5a27;
+      }
+
+      .release-end {
+        background: #edf5f8;
+      }
+
+      .release-end p,
+      .footer {
+        color: #355266;
+      }
+
+      @page {
+        size: A4;
+        margin: 14mm;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip" href="#contenu">Aller au patch note</a>
+  <div class="reading-progress" aria-hidden="true"></div>
+
+  <!-- Icônes vectorielles -->
+  <svg width="0" height="0" aria-hidden="true"
+       style="position:absolute;overflow:hidden"
+       xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-snow" viewBox="0 0 24 24">
+        <path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M3.8 10l4.1-1.1L6.8 4.8M20.2 14l-4.1 1.1 1.1 4.1M6.8 19.2l1.1-4.1L3.8 14M17.2 4.8l-1.1 4.1 4.1 1.1"/>
+      </symbol>
+
+      <symbol id="i-gift" viewBox="0 0 24 24">
+        <path d="M3 9h18v4H3zM5 13v9h14v-9M12 9v13M12 9C6 9 5 6 6 4c2-3 6 1 6 5Zm0 0c6 0 7-3 6-5-2-3-6 1-6 5Z"/>
+      </symbol>
+
+      <symbol id="i-tree" viewBox="0 0 24 24">
+        <path d="m12 2-6 7h3l-5 6h4l-5 5h18l-5-5h4l-5-6h3L12 2ZM12 20v3"/>
+      </symbol>
+
+      <symbol id="i-book" viewBox="0 0 24 24">
+        <path d="M12 5C9 3 5 3 2 4v16c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Zm0 0v16M5 8h4M5 12h4M15 8h4M15 12h4"/>
+      </symbol>
+
+      <symbol id="i-star" viewBox="0 0 24 24">
+        <path d="m12 2 3.1 6.3 7 .9-5.1 5 1.2 7-6.2-3.3L5.8 21l1.2-7-5-4.8 6.9-.9L12 2Z"/>
+      </symbol>
+
+      <symbol id="i-bell" viewBox="0 0 24 24">
+        <path d="M5 17h14c-2-2-2-4-2-7a5 5 0 0 0-10 0c0 3 0 5-2 7ZM10 21h4M12 2v2"/>
+      </symbol>
+
+      <symbol id="i-sound" viewBox="0 0 24 24">
+        <path d="m11 4-6 5H2v6h3l6 5V4ZM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/>
+      </symbol>
+
+      <symbol id="i-cards" viewBox="0 0 24 24">
+        <rect x="7" y="4" width="13" height="18" rx="2"/>
+        <path d="M4 17 2 5a2 2 0 0 1 2-2l9-1M11 9h5M11 13h5M11 17h3"/>
+      </symbol>
+
+      <symbol id="i-candy" viewBox="0 0 24 24">
+        <path d="M7 22V7a5 5 0 0 1 10 0v3h-4V7a1 1 0 0 0-2 0v15H7ZM7 11l4 4M7 17l4 4M13 3l4 4"/>
+      </symbol>
+
+      <symbol id="i-target" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <circle cx="12" cy="12" r="5"/>
+        <path d="M12 12 22 2M17 2h5v5"/>
+      </symbol>
+
+      <symbol id="i-palette" viewBox="0 0 24 24">
+        <path d="M12 2a10 10 0 1 0 0 20c3 0 4-2 2-4-1-2 0-4 3-4h2c5 0 2-12-7-12Z"/>
+        <circle cx="7" cy="8" r="1"/>
+        <circle cx="12" cy="6" r="1"/>
+        <circle cx="17" cy="8" r="1"/>
+        <circle cx="6" cy="13" r="1"/>
+      </symbol>
+
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 6v7l4 2"/>
+      </symbol>
+
+      <symbol id="i-spark" viewBox="0 0 24 24">
+        <path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/>
+      </symbol>
+
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 6h16M4 12h16M4 18h16"/>
+      </symbol>
+
+      <symbol id="i-print" viewBox="0 0 24 24">
+        <path d="M6 8V2h12v6M6 17H3V8h18v9h-3M6 14h12v8H6zM17 11h1"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="masthead" id="top">
+    <div class="container masthead-inner">
+      <a class="wordmark" href="#top" aria-label="Neora Pocket, début du patch note">
+        <span>NEORA<br>POCKET</span>
+        <small>LE MULTIVERS<br>EN CARTES</small>
+      </a>
+
+      <div class="release">
+        <time datetime="2026-12-06T20:00:00+01:00">6 décembre 2026</time>
+        <b>CE SOIR À 20 H</b>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <div class="container">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <svg class="icon" aria-hidden="true"><use href="#i-snow"></use></svg>
+            MISE À JOUR DE NOËL
+          </p>
+
+          <h1 id="hero-title">
+            Noël entre<br>
+            <em>dans la partie.</em>
+          </h1>
+
+          <p>
+            Le chalet s’illumine, les paquets s’accumulent et le multivers se retrouve
+            sous la neige. <strong>Frosty Magic – Partie 1</strong> ouvre les portes
+            d’un hiver à collectionner, à explorer et à partager.
+          </p>
+
+          <a class="hero-cta" href="#collection">
+            <svg class="icon" aria-hidden="true"><use href="#i-cards"></use></svg>
+            Découvrir les nouveautés
+          </a>
+        </div>
+
+        <figure class="hero-visual">
+          <img
+            src="101394.png"
+            alt="Blizzaria, Blaze the Cat, Noelle et Tenna réunis devant le chalet Frosty Magic"
+            width="1920"
+            height="1200"
+            decoding="async">
+          <figcaption>La magie de Noël s’installe sur Neora Pocket.</figcaption>
+        </figure>
+      </section>
+
+      <div class="quickfacts" aria-label="La collection en un regard">
+        <div class="quickfact">
+          <b>23</b>
+          <span>cartes à découvrir<br>dans les boosters</span>
+        </div>
+
+        <div class="quickfact">
+          <b>5</b>
+          <span>cartes à révéler<br>dans chaque paquet</span>
+        </div>
+
+        <div class="quickfact">
+          <b>2</b>
+          <span>emballages aléatoires<br>pour une même collection</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="index" aria-label="Sommaire du patch note">
+      <div class="container">
+        <div class="index-inner desktop-index">
+          <span class="index-label">AU PROGRAMME</span>
+
+          <div class="index-links">
+            <a href="#collection">Collection</a>
+            <a href="#monnaie">Sucres d’orge</a>
+            <a href="#coffrets">Boutique</a>
+            <a href="#village">Le village</a>
+            <a href="#cadeaux">Cadeaux</a>
+            <a href="#et-aussi">Et aussi</a>
+          </div>
+        </div>
+
+        <details class="mobile-index">
+          <summary>Explorer le patch note</summary>
+
+          <div class="index-links">
+            <a href="#collection">Collection</a>
+            <a href="#monnaie">Sucres d’orge</a>
+            <a href="#coffrets">Boutique</a>
+            <a href="#village">Le village</a>
+            <a href="#cadeaux">Cadeaux</a>
+            <a href="#et-aussi">Et aussi</a>
+          </div>
+        </details>
+      </div>
+    </nav>
+
+    <div class="container">
+
+      <!-- COLLECTION -->
+      <section class="section" id="collection" aria-labelledby="collection-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">
+              <svg class="icon" aria-hidden="true"><use href="#i-cards"></use></svg>
+              FROSTY MAGIC · PARTIE 1
+            </p>
+
+            <h2 id="collection-title">
+              23 cartes.<br>
+              <em>Une nouvelle chasse.</em>
+            </h2>
+          </div>
+
+          <p>
+            Blaze the Cat, Tenna, Noelle, NiGHTS… Vos univers se retrouvent dans
+            une collection temporaire pensée pour les fêtes.
+          </p>
+        </div>
+
+        <figure class="artwork">
+          <img
+            src="s101394.png"
+            alt="Cartes Frosty Magic : Blaze the Cat et Tenna Saisonnières, Noelle Alternative et NiGHTS Secrète"
+            width="1920"
+            height="1200"
+            loading="lazy"
+            decoding="async">
+          <figcaption>
+            Trois raretés à découvrir : Saisonnière, Alternative et Secrète.
+          </figcaption>
+        </figure>
+
+        <div class="grid three rarities">
+          <article class="rarity" style="--accent:var(--mint)">
+            <b>16</b>
+            <div>
+              <h3>Saisonnières</h3>
+              <p>Les rencontres de cet hiver.</p>
+            </div>
+          </article>
+
+          <article class="rarity" style="--accent:var(--ice)">
+            <b>4</b>
+            <div>
+              <h3>Alternatives</h3>
+              <p>Un autre regard sur vos favoris.</p>
+            </div>
+          </article>
+
+          <article class="rarity" style="--accent:var(--pink)">
+            <b>3</b>
+            <div>
+              <h3>Secrètes</h3>
+              <p>Les grandes surprises du chalet.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid two subsection">
+          <article class="card">
+            <span class="card-icon">
+              <svg class="icon" aria-hidden="true"><use href="#i-gift"></use></svg>
+            </span>
+            <h3>Deux emballages, les mêmes surprises.</h3>
+            <p>
+              Chaque booster contient <strong>5 cartes</strong>. L’emballage
+              Tenna ou Blaze et Noelle est choisi aléatoirement : les deux donnent
+              accès aux mêmes cartes et aux mêmes probabilités.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-icon">
+              <svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg>
+            </span>
+            <h3>Des chances revues à la hausse.</h3>
+            <p>
+              Les chances d’obtenir une Alternative ou une Secrète ont été
+              augmentées pendant la préparation de Frosty Magic. Les deux
+              raretés gardent leur place parmi les surprises les plus recherchées.
+            </p>
+          </article>
+        </div>
+
+        <details class="detail-note">
+          <summary>Les probabilités de chaque carte</summary>
+
+          <div class="rate-list">
+            <span>Saisonnière <strong>96,5 %</strong></span>
+            <span>Alternative <strong>3 %</strong></span>
+            <span>Secrète <strong>0,5 %</strong></span>
+          </div>
+
+          <p>
+            Ces taux s’appliquent à chacun des cinq emplacements du booster.
+            Les tirages sont indépendants ; aucune Alternative ou Secrète
+            n’est garantie. À rareté égale, toutes les cartes ont la même chance
+            et les doublons sont possibles.
+          </p>
+        </details>
+      </section>
+
+      <!-- SUCRES D’ORGE ET QUÊTES -->
+      <section class="section" id="monnaie" aria-labelledby="monnaie-title">
+        <div class="split">
+          <figure class="artwork">
+            <img
+              src="dsasd.png"
+              alt="Un Sucre d’orge rouge et blanc devant le chalet sous les aurores boréales"
+              width="1920"
+              height="1200"
+              loading="lazy"
+              decoding="async">
+            <figcaption>
+              Les Sucres d’orge, la monnaie temporaire des fêtes.
+            </figcaption>
+          </figure>
+
+          <div class="split-copy">
+            <p class="eyebrow">
+              <svg class="icon" aria-hidden="true"><use href="#i-candy"></use></svg>
+              UN PEU DE MAGIE DANS LE PORTEFEUILLE
+            </p>
+
+            <h2 id="monnaie-title">
+              La magie<br>
+              <em>se gagne aussi.</em>
+            </h2>
+
+            <p>
+              Les <strong>Sucres d’orge</strong> permettent d’acheter vos boosters
+              Frosty Magic. Gagnez-en en ouvrant des paquets, en accomplissant vos
+              quêtes et en participant aux activités de Noël.
+            </p>
+
+            <div class="money-numbers">
+              <div>
+                <b>+10</b>
+                <span>
+                  Sucres d’orge par booster ouvert,
+                  <strong>toutes extensions confondues</strong>.
+                </span>
+              </div>
+
+              <div>
+                <b>100</b>
+                <span>
+                  Sucres d’orge pour acheter
+                  <strong>un booster Frosty Magic</strong>.
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection" id="quetes">
+          <h3 class="subheading">Vos quêtes ont un goût de Noël.</h3>
+
+          <div class="grid three">
+            <article class="card">
+              <span class="card-icon">
+                <svg class="icon" aria-hidden="true"><use href="#i-tree"></use></svg>
+              </span>
+              <h3>Un petit cadeau</h3>
+              <p>Passez au chalet aujourd’hui.</p>
+              <span class="reward">
+                <svg class="icon" aria-hidden="true"><use href="#i-candy"></use></svg>
+                25 Sucres d’orge
+              </span>
+            </article>
+
+            <article class="card">
+              <span class="card-icon">
+                <svg class="icon" aria-hidden="true"><use href="#i-cards"></use></svg>
+              </span>
+              <h3>La magie des premiers tirages</h3>
+              <p>Ouvrez 3 boosters aujourd’hui, toutes extensions confondues.</p>
+              <span class="reward">
+                <svg class="icon" aria-hidden="true"><use href="#i-candy"></use></svg>
+                25 Sucres d’orge
+              </span>
+            </article>
+
+            <article class="card">
+              <span class="card-icon">
+                <svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg>
+              </span>
+              <h3>Une journée givrée</h3>
+              <p>Ouvrez 10 boosters aujourd’hui, toutes extensions confondues.</p>
+              <span class="reward">
+                <svg class="icon" aria-hidden="true"><use href="#i-candy"></use></svg>
+                50 Sucres d’orge
+              </span>
+            </article>
+          </div>
+
+          <p class="micro-note">
+            Les trois quêtes se renouvellent chaque jour à minuit, heure de Paris.
+            Les Sucres d’orge sont séparés de vos crédits habituels.
+          </p>
+        </div>
+      </section>
+
+      <!-- COFFRETS -->
+      <section class="section" id="coffrets" aria-labelledby="coffrets-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">
+              <svg class="icon" aria-hidden="true"><use href="#i-gift"></use></svg>
+              LES OFFRES FESTIVES
+            </p>
+
+            <h2 id="coffrets-title">
+              Les coffrets<br>
+              <em>sortent le grand jeu.</em>
+            </h2>
+          </div>
+
+          <p>
+            Les offres Frosty Magic arrivent dans la boutique
+            <strong>dès 20 h</strong>. Trois têtes d’affiche se joignent aux fêtes !
+          </p>
+        </div>
+
+        <figure class="artwork">
+          <img
+            src="101das394.png"
+            alt="Les offres Frosty Magic mettent à l’honneur Shantae, Hatsune Miku et Kasane Teto"
+            width="1920"
+            height="1200"
+            loading="lazy"
+            decoding="async">
+          <figcaption>
+            Shantae, Hatsune Miku et Kasane Teto sont à l’honneur dans les offres de Noël.
+          </figcaption>
+        </figure>
+
+        <div class="shop-names">
+          <article>
+            <h3>Shantae</h3>
+            <p>Un cadeau tout en couleur.</p>
+          </article>
+          <article>
+            <h3>Hatsune Miku</h3>
+            <p>Une note de magie.</p>
+          </article>
+          <article>
+            <h3>Kasane Teto</h3>
+            <p>Le ruban final.</p>
+          </article>
+        </div>
+
+        <div class="callout">
+          <svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>
+          <p>
+            Choisissez votre coup de cœur et retrouvez le détail des offres
+            directement dans la boutique au lancement,
+            <strong>ce soir à 20 h</strong>.
+          </p>
+        </div>
+      </section>
+
+      <!-- VILLAGE ET SAPIN -->
+      <section class="section" id="village" aria-labelledby="village-title">
+        <div class="split">
+          <div class="split-copy">
+            <p class="eyebrow">
+              <svg class="icon" aria-hidden="true"><use href="#i-tree"></use></svg>
+              LE VILLAGE DE NOËL
+            </p>
+
+            <h2 id="village-title">
+              Un sapin.<br>
+              <em>Toute la communauté.</em>
+            </h2>
+
+            <p>
+              Un nouveau lieu rassemble les activités de Noël :
+              <strong>sapin communautaire, chasse aux flocons, cadeaux,
+              histoire et défis</strong>. Chaque booster ouvert pendant
+              l’événement apporte une étincelle au sapin commun,
+              toutes extensions confondues.
+            </p>
+
+            <div class="village-links">
+              <a href="#paliers">
+                <svg class="icon" aria-hidden="true"><use href="#i-tree"></use></svg>
+                Le sapin
+              </a>
+              <a href="#flocons">
+                <svg class="icon" aria-hidden="true"><use href="#i-snow"></use></svg>
+                Les flocons
+              </a>
+              <a href="#cadeaux">
+                <svg class="icon" aria-hidden="true"><use href="#i-gift"></use></svg>
+                Les cadeaux
+              </a>
+              <a href="#histoire">
+                <svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>
+                L’histoire
+              </a>
+              <a href="#defis">
+                <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+                Les défis
+              </a>
+            </div>
+          </div>
+
+          <figure class="artwork">
+            <img
+              src="1013924.png"
+              alt="Le sapin communautaire décoré et son étoile dorée devant le chalet Frosty Magic"
+              width="1920"
+              height="1200"
+              loading="lazy"
+              decoding="async">
+            <figcaption>
+              Chaque ouverture apporte une étincelle. Ensemble, faites briller les fêtes.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="table-wrap" id="paliers">
+          <table>
+            <caption>Les quatre paliers du sapin communautaire</caption>
+            <thead>
+              <tr>
+                <th scope="col">Ouvertures communes</th>
+                <th scope="col">Récompense à récupérer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>100</td>
+                <td>25 Sucres d’orge</td>
+              </tr>
+              <tr>
+                <td>500</td>
+                <td>1 booster Frosty Magic</td>
+              </tr>
+              <tr>
+                <td>1 500</td>
+                <td>2 boosters Frosty Magic</td>
+              </tr>
+              <tr>
+                <td>3 000</td>
+                <td>
+                  La bannière et le fond de permis
+                  <strong>« La nuit du grand sapin »</strong>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+          <p>
+            Pour récupérer les paliers atteints, ouvrez au moins
+            <strong>5 boosters pendant l’événement</strong>.
+            Votre participation fait avancer le sapin et vous donne
+            accès aux récompenses débloquées.
+          </p>
+        </div>
+      </section>
+
+      <!-- CADEAUX -->
+      <section class="section" id="cadeaux" aria-labelledby="cadeaux-title">
+        <div class="split">
+          <figure class="artwork">
+            <img
+              src="101392a4.png"
+              alt="Un cadeau blanc au grand ruban rouge attend son destinataire au chalet"
+              width="1920"
+              height="1200"
+              loading="lazy"
+              decoding="async">
+            <figcaption>
+              Une carte, un article, un petit mot… et une surprise à déballer.
+            </figcaption>
+          </figure>
+
+          <div class="split-copy">
+            <p class="eyebrow">
+              <svg class="icon" aria-hidden="true"><use href="#i-gift"></use></svg>
+              LA MAGIE SE PARTAGE
+            </p>
+
+            <h2 id="cadeaux-title">
+              Offrez une surprise.<br>
+              <em>Gardez un souvenir.</em>
+            </h2>
+
+            <p>
+              Emballez <strong>une carte de votre collection</strong>
+              ou achetez <strong>un article de la boutique pour un autre
+              joueur</strong>. Ajoutez un petit mot et laissez le destinataire
+              découvrir ce qui l’attend.
+            </p>
+
+            <div class="gift-limits">
+              <span>1 cadeau offert par jour</span>
+              <span>1 cadeau reçu par jour</span>
+            </div>
+
+            <p class="micro-note">
+              Le contenu reste secret jusqu’à l’ouverture du cadeau par le destinataire.
+            </p>
+          </div>
+        </div>
+
+        <div class="steps">
+          <article>
+            <h3>Choisissez ce que vous offrez.</h3>
+            <p>
+              Sélectionnez une carte disponible de votre collection
+              ou un article proposé dans la boutique.
+            </p>
+          </article>
+
+          <article>
+            <h3>Glissez un petit mot.</h3>
+            <p>
+              Indiquez le pseudo du joueur et accompagnez votre surprise
+              d’un message de Noël.
+            </p>
+          </article>
+
+          <article>
+            <h3>Laissez la magie faire le reste.</h3>
+            <p>
+              Votre cadeau attend sous le sapin du destinataire
+              jusqu’à son déballage.
+            </p>
+          </article>
+        </div>
+
+        <p class="micro-note">
+          Les cartes offertes sont retirées de votre collection à l’envoi.
+          Les articles de boutique sont achetés avec votre solde.
+        </p>
+      </section>
+
+      <!-- AUTRES NOUVEAUTÉS -->
+      <div class="extra-banner" id="et-aussi">
+        <p class="eyebrow">
+          <svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg>
+          ET LA FÊTE CONTINUE
+        </p>
+
+        <h2>
+          Il n’y a pas que<br>
+          <em>les paquets à ouvrir.</em>
+        </h2>
+
+        <p>
+          Une histoire à vivre, des flocons à chercher, des défis à relever et
+          un profil à habiller : voici toutes les autres nouveautés de cette mise à jour.
+        </p>
+      </div>
+
+      <!-- FLOCONS -->
+      <section class="section" id="flocons" aria-labelledby="flocons-title">
+        <p class="eyebrow">
+          <svg class="icon" aria-hidden="true"><use href="#i-snow"></use></svg>
+          LA CHASSE AUX FLOCONS
+        </p>
+
+        <h2 id="flocons-title">
+          Un peu de givre<br>
+          <em>s’est échappé.</em>
+        </h2>
+
+        <p class="section-intro">
+          Cinq flocons se cachent dans les menus chaque jour. Suivez les indices
+          du village, explorez Neora et récupérez leurs petites réserves de magie.
+        </p>
+
+        <div class="hunt-facts">
+          <article>
+            <svg class="icon" aria-hidden="true"><use href="#i-snow"></use></svg>
+            <strong>5 flocons</strong>
+            <span>à retrouver chaque jour</span>
+          </article>
+
+          <article>
+            <svg class="icon" aria-hidden="true"><use href="#i-candy"></use></svg>
+            <strong>5 Sucres</strong>
+            <span>pour chaque découverte</span>
+          </article>
+
+          <article>
+            <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+            <strong>25 Sucres</strong>
+            <span>à gagner en trouvant les cinq</span>
+          </article>
+        </div>
+
+        <div class="callout">
+          <svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>
+          <p>
+            De nouvelles cachettes vous attendent
+            <strong>chaque jour à minuit, heure de Paris</strong>.
+            Les flocons retrouvés comptent aussi dans votre progression de l’histoire.
+          </p>
+        </div>
+      </section>
+
+      <!-- HISTOIRE -->
+      <section class="section" id="histoire" aria-labelledby="histoire-title">
+        <p class="eyebrow">
+          <svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>
+          L’HISTOIRE DE NOËL
+        </p>
+
+        <h2 id="histoire-title">
+          La lumière<br>
+          <em>du chalet.</em>
+        </h2>
+
+        <p class="section-intro">
+          Le village a besoin d’un coup de main pour préparer les fêtes.
+          Retrouvez les personnages de Frosty Magic dans
+          <strong>une aventure en cinq chapitres</strong>, avec des objectifs
+          et des récompenses à chaque étape.
+        </p>
+
+        <div class="story">
+          <article class="chapter">
+            <span class="character">Noelle</span>
+            <h3>Un chalet dans la neige</h3>
+            <p>Lisez le message de Noelle et proposez votre aide au village.</p>
+            <span class="chapter-reward">25 Sucres d’orge</span>
+          </article>
+
+          <article class="chapter">
+            <span class="character">Blizzaria</span>
+            <h3>La piste des flocons</h3>
+            <p>Retrouvez 3 flocons dans les menus, même sur plusieurs jours.</p>
+            <span class="chapter-reward">25 Sucres d’orge</span>
+          </article>
+
+          <article class="chapter">
+            <span class="character">Blaze the Cat</span>
+            <h3>Une étincelle dans le froid</h3>
+            <p>Ouvrez 5 boosters pendant l’événement, toutes extensions confondues.</p>
+            <span class="chapter-reward">1 booster Frosty Magic</span>
+          </article>
+
+          <article class="chapter">
+            <span class="character">Mei</span>
+            <h3>Un cadeau fait du chemin</h3>
+            <p>Offrez un cadeau de Noël à un autre joueur.</p>
+            <span class="chapter-reward">25 Sucres d’orge</span>
+          </article>
+
+          <article class="chapter">
+            <span class="character">Tenna</span>
+            <h3>Le dernier ruban</h3>
+            <p>Ouvrez 3 boosters Frosty Magic et terminez les chapitres précédents.</p>
+            <span class="chapter-reward">50 Sucres d’orge + la Promo finale</span>
+          </article>
+        </div>
+
+        <p class="micro-note">
+          Les chapitres se débloquent dans l’ordre et votre progression
+          est conservée entre les visites.
+        </p>
+
+        <aside class="promo" aria-label="La récompense finale de l’histoire">
+          <svg class="icon" aria-hidden="true"><use href="#i-gift"></use></svg>
+
+          <div>
+            <h3>Sonic &amp; Amy, le grand final.</h3>
+            <p>
+              Terminez les cinq chapitres pour recevoir la
+              <strong>carte Promo exclusive de Noël Sonic &amp; Amy</strong>.
+              Un exemplaire par compte.
+            </p>
+          </div>
+        </aside>
+      </section>
+
+      <!-- DÉFIS ET PERSONNALISATION -->
+      <section class="section" id="defis" aria-labelledby="defis-title">
+        <p class="eyebrow">
+          <svg class="icon" aria-hidden="true"><use href="#i-palette"></use></svg>
+          LES DÉFIS FROSTY MAGIC
+        </p>
+
+        <h2 id="defis-title">
+          Votre collection<br>
+          <em>se fait une beauté.</em>
+        </h2>
+
+        <p class="section-intro">
+          Chaque nouvelle découverte vous rapproche d’une récompense de
+          personnalisation. Seules les <strong>cartes différentes</strong>
+          comptent pour ces défis.
+        </p>
+
+        <div class="grid three">
+          <article class="card">
+            <span class="threshold">5 cartes</span>
+            <h3>Ami des premiers flocons</h3>
+            <p>
+              Un titre à afficher sur votre profil pour marquer vos premiers pas
+              dans la collection.
+            </p>
+            <div class="permanent">Récompense : titre</div>
+          </article>
+
+          <article class="card">
+            <span class="threshold">10 cartes</span>
+            <h3>Flocon givré</h3>
+            <p>
+              La bordure gratuite de Noël se pare de glace et d’un flocon.
+              Elle remplace le nom « Guirlande givrée ».
+            </p>
+            <div class="permanent">Récompense : bordure gratuite</div>
+          </article>
+
+          <article class="card">
+            <span class="threshold">23 cartes</span>
+            <h3>Un hiver sur votre profil</h3>
+            <p>
+              Complétez la collection Frosty Magic pour débloquer un effet de
+              neige sur votre profil.
+            </p>
+            <div class="permanent">Récompense : effet de neige</div>
+          </article>
+        </div>
+
+        <div class="callout">
+          <svg class="icon" aria-hidden="true"><use href="#i-palette"></use></svg>
+          <p>
+            Les titres et bordures s’équipent dans votre vestiaire. Le fond de
+            permis et la neige se choisissent dans votre permis de collectionneur.
+            La bannière et le fond <strong>« La nuit du grand sapin »</strong>
+            se gagnent au dernier palier communautaire.
+          </p>
+        </div>
+      </section>
+
+      <!-- AMBIANCE -->
+      <section class="section" id="ambiance" aria-labelledby="ambiance-title">
+        <p class="eyebrow">
+          <svg class="icon" aria-hidden="true"><use href="#i-sound"></use></svg>
+          LE SON ET LE DÉCOR
+        </p>
+
+        <h2 id="ambiance-title">
+          L’hiver se voit.<br>
+          <em>Et il s’entend.</em>
+        </h2>
+
+        <p class="section-intro">
+          Les nouveaux décors, les musiques et les révélations accompagnent la
+          fête, du lobby à vos ouvertures.
+        </p>
+
+        <div class="grid two">
+          <article class="card">
+            <span class="card-icon">
+              <svg class="icon" aria-hidden="true"><use href="#i-tree"></use></svg>
+            </span>
+            <h3>Un chalet sous les aurores.</h3>
+            <p>
+              Le lobby et le menu Boosters prennent les couleurs de Frosty Magic
+              lorsqu’il est sélectionné. Le village de Noël reçoit aussi son
+              propre décor enneigé.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-icon">
+              <svg class="icon" aria-hidden="true"><use href="#i-sound"></use></svg>
+            </span>
+            <h3>Une musique de lobby de Noël.</h3>
+            <p>
+              La musique Frosty Magic accompagne la sélection de l’extension
+              dans le lobby et le menu Boosters. Le volume se règle dans les
+              paramètres audio habituels.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-icon">
+              <svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg>
+            </span>
+            <h3>Trois sons pour trois raretés.</h3>
+            <p>
+              Les Saisonnières, les Alternatives et les Secrètes ont chacune leur
+              son de révélation. Chaque découverte trouve son ambiance.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-icon">
+              <svg class="icon" aria-hidden="true"><use href="#i-gift"></use></svg>
+            </span>
+            <h3>Une entrée animée dans le chalet.</h3>
+            <p>
+              Les ouvertures accueillent une séquence d’entrée dans le chalet de
+              Noël. Vous pouvez passer l’animation pour rejoindre l’ouverture.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-icon">
+              <svg class="icon" aria-hidden="true"><use href="#i-cards"></use></svg>
+            </span>
+            <h3>Le menu Boosters se refait une beauté.</h3>
+            <p>
+              Frosty Magic est bien visible avec Worlds Collide et Brand New Day.
+              Retrouvez les emballages, le format des paquets et vos réserves en
+              un coup d’œil.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-icon">
+              <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+            </span>
+            <h3>Un accès au village plus soigné.</h3>
+            <p>
+              Le raccourci de Noël reçoit un bouton illustré avec le sapin,
+              des touches dorées et un badge Événement. Les menus Frosty Magic
+              et le village sont adaptés aux petits écrans.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- NOTIFICATIONS -->
+      <section class="section" id="notifications" aria-labelledby="notifications-title">
+        <p class="eyebrow">
+          <svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg>
+          LES NOTIFICATIONS
+        </p>
+
+        <h2 id="notifications-title">
+          Toute votre vie Neora.<br>
+          <em>Au même endroit.</em>
+        </h2>
+
+        <p class="section-intro">
+          Le nouveau menu des notifications est conservé. Cadeaux, récompenses
+          et activité du marché : retrouvez ce qui compte dans une boîte dédiée.
+        </p>
+
+        <div class="notification-panel">
+          <div>
+            <div class="notification-icon">
+              <svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg>
+            </div>
+
+            <h3>Votre courrier, à votre rythme.</h3>
+            <p>
+              Retrouvez vos messages et rejoignez l’espace concerné depuis
+              la notification.
+            </p>
+          </div>
+
+          <ul class="feature-list">
+            <li>
+              <strong>Des rubriques pour aller à l’essentiel.</strong>
+              Filtrez selon le type d’activité que vous souhaitez retrouver.
+            </li>
+
+            <li>
+              <strong>Une recherche dans votre courrier.</strong>
+              Retrouvez une récompense, un joueur ou un message.
+            </li>
+
+            <li>
+              <strong>Lu ou non lu, gardez le fil.</strong>
+              Filtrez vos notifications, triez-les et repassez un message en non lu.
+            </li>
+
+            <li>
+              <strong>Un message, une sélection ou toute la boîte.</strong>
+              Marquez vos notifications comme lues à votre façon.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="release-end" aria-labelledby="end-title">
+        <h2 id="end-title">
+          Rendez-vous<br>
+          ce soir à 20 h.
+        </h2>
+
+        <p>
+          Un sapin à illuminer ensemble. Des cartes à découvrir.
+          Un cadeau à préparer pour quelqu’un.<br>
+          <strong>Bienvenue dans Frosty Magic.</strong>
+        </p>
+      </section>
+
+      <footer class="footer">
+        <div>
+          NEORA POCKET · FROSTY MAGIC – PARTIE 1<br>
+          Patch note de la mise à jour du 6 décembre 2026
+        </div>
+
+        <button id="print-note" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-print"></use></svg>
+          Imprimer le patch note
+        </button>
+
+        <a href="#top">Retour en haut</a>
+      </footer>
+
+    </div>
+  </main>
+
+  <script>
+    const progress = document.querySelector(".reading-progress");
+    const drawer = document.querySelector(".mobile-index");
+
+    const sectionIds = [
+      "collection",
+      "monnaie",
+      "coffrets",
+      "village",
+      "cadeaux",
+      "et-aussi"
+    ];
+
+    function updateReadingProgress() {
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      const percentage = total > 0
+        ? Math.min(100, (window.scrollY / total) * 100)
+        : 0;
+
+      progress.style.width = percentage + "%";
+    }
+
+    function updateActiveSection() {
+      let current = "";
+
+      for (const id of sectionIds) {
+        const section = document.getElementById(id);
+
+        if (section.getBoundingClientRect().top <= 160) {
+          current = id;
+        }
+      }
+
+      document.querySelectorAll(".index-links a").forEach(link => {
+        if (link.hash === "#" + current) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    let scheduled = false;
+
+    window.addEventListener("scroll", () => {
+      if (scheduled) return;
+
+      scheduled = true;
+
+      requestAnimationFrame(() => {
+        updateReadingProgress();
+        updateActiveSection();
+        scheduled = false;
+      });
+    }, { passive: true });
+
+    window.addEventListener("resize", () => {
+      updateReadingProgress();
+      updateActiveSection();
+    });
+
+    drawer.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        drawer.open = false;
+      });
+    });
+
+    document.getElementById("print-note").addEventListener("click", () => {
+      window.print();
+    });
+
+    updateReadingProgress();
+    updateActiveSection();
+  </script>
+</body>
+</html>
